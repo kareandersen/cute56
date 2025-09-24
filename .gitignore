@@ -11,3 +11,15 @@ Release/
 GeneratedFiles/
 build-*-Release
 build-*-Debug
+*.dylib
+*.o
+*.stash
+Makefile
+*.p56
+*.app/
+
+# Qt generated files
+moc_*.cpp
+moc_*.o
+ui_*.h
+moc_predefs.h
