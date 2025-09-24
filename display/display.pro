@@ -33,3 +33,16 @@ DEPENDPATH += $$PWD/../dsplib
 INCLUDEPATH += $$PWD/../atari
 # and to enable host features
 DEFINES	+= HOST
+
+# macOS-specific app bundle library installation
+macx {
+    # Copy DSP library into app bundle
+    dsplib.path = Contents/Frameworks
+    dsplib.files = $$OUT_PWD/../dsplib/libdsp.1.0.0.dylib
+
+    QMAKE_BUNDLE_DATA += dsplib
+
+    # Fix library path in executable post-build
+    QMAKE_POST_LINK += install_name_tool -change libdsp.1.dylib @executable_path/../Frameworks/libdsp.1.0.0.dylib $(TARGET)
+
+}
