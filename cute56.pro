@@ -1,6 +1,9 @@
 TEMPLATE = subdirs
 
 SUBDIRS += \
+	dsplib \
 	atari \
-	display \
-	dsplib
+	display
+
+# Ensure proper build order
+display.depends = dsplib atari
